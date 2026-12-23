@@ -1,11 +1,14 @@
 import { useMemo, useState } from "react";
 import SearchBar from "../components/SearchBar";
-import Sidebar, { type SidebarSection } from "../components/Sidebar";
-import ButtonAdd from "../components/ButtonAdd";
+import Sidebar from "../components/Sidebar";
+import { type SidebarSection } from "../constants/constants";
 import ProductList from "../components/ProductList";
 import PaymentPanel from "../components/PaymentPanel";
 import CustomButton from "../components/CustomButton";
 import CategoryPanel from "../components/CategoryPanel";
+import ProductView from "../views/ProductView";
+import ProductContainer from "../containers/ProductContainer";
+import SalesContainer from "../containers/SalesContainer";
 
 function AppLayout() {
   const [search, setSearch] = useState("");
@@ -54,7 +57,13 @@ function AppLayout() {
       case "productos":
         return (
           <div className="mt-4">
-            <ProductList />
+            <ProductContainer />
+          </div>
+        );
+      case "ventas":
+        return (
+          <div className="mt-4">
+            <SalesContainer />
           </div>
         );
 
@@ -117,24 +126,6 @@ function AppLayout() {
       </div>
 
       <div className="col-md-11">{renderMainContent()}</div>
-
-      {activeSection === "productos" && (
-        <>
-          <CustomButton
-            text="Listar ventas"
-            icon="bi-receipt"
-            variant="outline-secondary"
-            column={2}
-            position="start"
-          />
-
-          <div className="col-md-11 d-flex justify-content-end">
-            <div style={{ width: "100%", maxWidth: "350px" }}>
-              <PaymentPanel total={150} />
-            </div>
-          </div>
-        </>
-      )}
     </div>
   );
 }

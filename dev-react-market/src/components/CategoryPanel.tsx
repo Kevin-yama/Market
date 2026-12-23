@@ -40,10 +40,6 @@ function CategoryPanel({ search }: CategoryPanelProps) {
     }
   };
 
-  useEffect(() => {
-    void loadCategories();
-  }, []);
-
   const filteredCategories = useMemo(() => {
     const term = search.trim().toLowerCase();
 
@@ -126,6 +122,10 @@ function CategoryPanel({ search }: CategoryPanelProps) {
       setSaving(false);
     }
   };
+
+  useEffect(() => {
+    void loadCategories();
+  }, []);
 
   return (
     <div className="row mt-4">

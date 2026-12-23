@@ -1,9 +1,14 @@
 package com.market.angel.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 @Entity
 @Table(name = "detalle_venta")
+@Getter
+@Setter
 public class DetailSales {
 
     @Id
